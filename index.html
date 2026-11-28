@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>键盘上的诗 · Mac 快捷键的故事</title>
+<style>
+:root{
+  --ink:#1d1d1f; --paper:#f5f5f7; --blue:#0071e3;
+  --gray:#86868b;
+  --gift-red:#a6192e; --gift-green:#1a5632; --gift-gold:#c9a227;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,"SF Pro Display","SF Pro Text","PingFang SC",Helvetica,Arial,sans-serif;
+  background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--gift-gold);color:#fff}
+
+.hero{min-height:100vh;background:radial-gradient(ellipse 90% 70% at 50% -10%, #0b2545 0%, #1d1d1f 55%, #000 100%);
+  color:#f5f5f7;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:80px 24px;position:relative;overflow:hidden}
+.hero .eyebrow{letter-spacing:.35em;font-size:13px;color:var(--gift-gold);text-transform:uppercase;margin-bottom:24px}
+.hero h1{font-size:clamp(40px,7vw,88px);font-weight:700;line-height:1.05;letter-spacing:-.02em;
+  background:linear-gradient(115deg,#fff 20%,var(--gift-gold) 50%,#fff 80%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .sub{margin-top:22px;font-size:clamp(16px,2vw,21px);color:#a1a1a6;max-width:640px;line-height:1.7}
+.hero .scroll-hint{position:absolute;bottom:36px;font-size:12px;letter-spacing:.3em;color:#6e6e73;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+.hero .glow{position:absolute;width:560px;height:560px;border-radius:50%;filter:blur(140px);opacity:.28;pointer-events:none}
+.g1{background:var(--blue);top:-180px;left:-120px}
+.g2{background:var(--gift-red);bottom:-220px;right:-140px}
+
+section{padding:110px 24px;max-width:1080px;margin:0 auto}
+.sec-tag{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
+h2{font-size:clamp(30px,4.5vw,52px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.lede{margin-top:16px;color:#6e6e73;font-size:18px;line-height:1.8;max-width:700px}
+
+/* ---------- Story chapters (5 real stories) ---------- */
+.story-ch{margin-top:56px;border-radius:26px;background:#fff;overflow:hidden;
+  box-shadow:0 4px 34px rgba(0,0,0,.06)}
+.story-head{display:flex;align-items:center;gap:20px;padding:28px 32px;cursor:pointer;user-select:none}
+.story-num{flex-shrink:0;width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:22px;color:#fff;font-family:"SF Mono",Menlo,monospace}
+.sn1{background:linear-gradient(145deg,#2f8fff,#0057b8)}
+.sn2{background:linear-gradient(145deg,#8e5cf0,#4c1d95)}
+.sn3{background:linear-gradient(145deg,#2e8b57,#123f28)}
+.sn4{background:linear-gradient(145deg,#c8324a,#7d1024)}
+.sn5{background:linear-gradient(145deg,#e0b73c,#8a6d14)}
+.story-title{flex:1}
+.story-title h3{font-size:clamp(18px,2.4vw,23px);font-weight:700;line-height:1.25}
+.story-title p{color:#86868b;font-size:14px;margin-top:5px}
+.story-arrow{flex-shrink:0;width:32px;height:32px;border-radius:50%;background:#f5f5f7;display:flex;
+  align-items:center;justify-content:center;color:#86868b;font-size:14px;transition:transform .35s,background .3s}
+.story-ch.open .story-arrow{transform:rotate(180deg);background:var(--blue);color:#fff}
+.story-body{max-height:0;overflow:hidden;transition:max-height .6s ease}
+.story-ch.open .story-body{max-height:1400px}
+.story-inner{padding:6px 32px 34px;color:#424245;font-size:16px;line-height:1.95}
+.story-inner p{margin-bottom:16px}
+.story-inner strong{color:var(--ink)}
+.story-inner blockquote{margin:18px 0;padding:16px 22px;border-left:3px solid var(--gift-gold);
+  background:#fbf7e8;border-radius:0 12px 12px 0;font-style:italic;color:#6e5b1e}
+.story-inner ul{margin:12px 0 18px 22px}
+.story-inner li{margin-bottom:10px}
+.mini-combo{display:inline-flex;gap:6px;vertical-align:middle;margin:0 4px;flex-wrap:wrap}
+.mini-kbd{min-width:26px;padding:4px 8px;border-radius:6px;background:linear-gradient(#fdfdfd,#ececf1);
+  border:1px solid #c8c8cf;border-bottom-width:2px;font-size:13px;font-weight:600;text-align:center;
+  font-family:"SF Mono",Menlo,monospace;color:#1d1d1f}
+
+/* ---------- Modifier chapters ---------- */
+.chapter{margin-top:64px;border-radius:28px;padding:44px 40px;background:#fff;
+  box-shadow:0 4px 40px rgba(0,0,0,.05);position:relative;overflow:hidden}
+.chapter::before{content:"";position:absolute;top:0;left:0;right:0;height:5px}
+.ch-cmd::before{background:var(--blue)}
+.ch-opt::before{background:var(--gift-green)}
+.ch-ctrl::before{background:var(--gift-red)}
+.ch-fn::before{background:var(--gift-gold)}
+.ch-head{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.key-cap{width:84px;height:84px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-weight:600;color:#fff;font-size:14px;flex-shrink:0;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.key-cap .sym{font-size:28px;line-height:1;margin-bottom:4px}
+.kc-cmd{background:linear-gradient(145deg,#2f8fff,#0057b8)}
+.kc-opt{background:linear-gradient(145deg,#2e8b57,#123f28)}
+.kc-ctrl{background:linear-gradient(145deg,#c8324a,#7d1024)}
+.kc-fn{background:linear-gradient(145deg,#e0b73c,#8a6d14)}
+.ch-title h3{font-size:clamp(24px,3vw,34px);font-weight:700}
+.ch-title p{color:#6e6e73;margin-top:6px;font-size:15px}
+.ch-story{margin-top:20px;color:#424245;line-height:1.9;font-size:16px;
+  border-left:3px solid #d2d2d7;padding-left:20px;font-style:italic}
+.ch-story a{color:var(--blue);text-decoration:none}
+
+.cards{margin-top:34px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.sc-card{border:1px solid #e8e8ed;border-radius:16px;padding:18px 20px;cursor:pointer;background:#fbfbfd;
+  transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease}
+.sc-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.09);border-color:var(--blue)}
+.sc-card.active{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(0,113,227,.15),0 12px 30px rgba(0,113,227,.14)}
+.ch-opt .sc-card:hover,.ch-opt .sc-card.active{border-color:var(--gift-green)}
+.ch-opt .sc-card.active{box-shadow:0 0 0 4px rgba(26,86,50,.14),0 12px 30px rgba(26,86,50,.14)}
+.ch-ctrl .sc-card:hover,.ch-ctrl .sc-card.active{border-color:var(--gift-red)}
+.ch-ctrl .sc-card.active{box-shadow:0 0 0 4px rgba(166,25,46,.13),0 12px 30px rgba(166,25,46,.14)}
+.ch-fn .sc-card:hover,.ch-fn .sc-card.active{border-color:var(--gift-gold)}
+.ch-fn .sc-card.active{box-shadow:0 0 0 4px rgba(201,162,39,.18),0 12px 30px rgba(201,162,39,.16)}
+.combo{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.kbd{min-width:34px;padding:6px 10px;border-radius:8px;background:linear-gradient(#fdfdfd,#ececf1);
+  border:1px solid #c8c8cf;border-bottom-width:3px;font-size:14px;font-weight:600;text-align:center;
+  font-family:"SF Mono",Menlo,monospace;transition:.18s}
+.sc-card.active .kbd{background:linear-gradient(#fff,#dfe9f7);border-color:var(--blue);color:var(--blue);
+  transform:translateY(-2px);box-shadow:0 4px 10px rgba(0,113,227,.25)}
+.ch-opt .sc-card.active .kbd{border-color:var(--gift-green);color:var(--gift-green);box-shadow:0 4px 10px rgba(26,86,50,.25);background:linear-gradient(#fff,#e2f0e8)}
+.ch-ctrl .sc-card.active .kbd{border-color:var(--gift-red);color:var(--gift-red);box-shadow:0 4px 10px rgba(166,25,46,.25);background:linear-gradient(#fff,#f6e2e6)}
+.ch-fn .sc-card.active .kbd{border-color:var(--gift-gold);color:#8a6d14;box-shadow:0 4px 10px rgba(201,162,39,.3);background:linear-gradient(#fff,#f6eed4)}
+.sc-name{font-weight:600;font-size:15px}
+.sc-detail{max-height:0;overflow:hidden;transition:max-height .35s ease,margin .35s ease;color:#6e6e73;font-size:14px;line-height:1.7}
+.sc-card.active .sc-detail{max-height:220px;margin-top:8px}
+.sc-cat{display:inline-block;font-size:11px;letter-spacing:.08em;padding:3px 10px;border-radius:99px;
+  background:#ececf1;color:#6e6e73;margin-bottom:10px}
+
+.playground{background:linear-gradient(160deg,#101014,#1d1d1f);color:#f5f5f7;border-radius:32px;
+  padding:52px 40px;margin-top:70px}
+.playground h3{font-size:clamp(22px,3vw,32px)}
+.playground .pg-sub{color:#a1a1a6;margin-top:8px;font-size:15px;line-height:1.7}
+.display{margin:32px auto 12px;min-height:120px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.display .kbd{font-size:22px;min-width:52px;padding:14px 18px;border-radius:12px;background:linear-gradient(#2c2c32,#1b1b20);
+  border-color:#3d3d44;color:#fff;animation:pop .22s ease}
+.display .kbd.gold{border-color:var(--gift-gold);color:var(--gift-gold);box-shadow:0 0 22px rgba(201,162,39,.4)}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.display .hint{color:#6e6e73;font-size:15px}
+.kb{margin:34px auto 0;max-width:820px;user-select:none}
+.kb-row{display:flex;gap:8px;margin-bottom:8px;justify-content:center}
+.kb-key{flex:1;min-width:0;padding:13px 4px;border-radius:9px;background:#2a2a30;border:1px solid #3d3d44;border-bottom-width:3px;
+  text-align:center;font-size:12px;color:#c7c7cc;cursor:pointer;transition:.15s;font-family:"SF Mono",Menlo,monospace}
+.kb-key:hover{background:#3a3a42;color:#fff}
+.kb-key.pressed{background:var(--blue);border-color:var(--blue);color:#fff;transform:translateY(2px);border-bottom-width:1px;
+  box-shadow:0 0 16px rgba(0,113,227,.55)}
+.kb-key.mod{background:#232328;color:#a1a1a6}
+.kb-key.mod.pressed{background:var(--gift-gold);border-color:var(--gift-gold);color:#1d1d1f;box-shadow:0 0 16px rgba(201,162,39,.55)}
+.kb-space{flex:6}
+.result-line{text-align:center;margin-top:22px;min-height:28px;font-size:17px;font-weight:600;color:var(--gift-gold);line-height:1.6;max-width:720px;margin-left:auto;margin-right:auto}
+
+.holiday{margin:110px auto 0;max-width:1080px;border-radius:32px;overflow:hidden;position:relative;
+  background:linear-gradient(120deg,#0f3a24 0%,#1a5632 40%,#7d1024 100%);color:#fff;padding:70px 48px}
+.holiday::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(circle at 12% 20%, rgba(201,162,39,.35) 0 2px, transparent 3px),
+  radial-gradient(circle at 78% 30%, rgba(255,255,255,.3) 0 2px, transparent 3px),
+  radial-gradient(circle at 40% 80%, rgba(201,162,39,.4) 0 2px, transparent 3px),
+  radial-gradient(circle at 88% 75%, rgba(255,255,255,.35) 0 1.5px, transparent 3px),
+  radial-gradient(circle at 25% 55%, rgba(255,255,255,.28) 0 1.5px, transparent 3px),
+  radial-gradient(circle at 60% 15%, rgba(201,162,39,.3) 0 2px, transparent 3px);
+  background-size:100% 100%}
+.holiday h3{font-size:clamp(26px,3.6vw,40px);position:relative;z-index:1}
+.holiday p{position:relative;z-index:1;margin-top:14px;color:#e8e2cf;max-width:560px;line-height:1.8}
+.holiday .btn{position:relative;z-index:1;display:inline-block;margin-top:26px;padding:14px 30px;border-radius:99px;
+  background:var(--gift-gold);color:#1d1d1f;font-weight:700;font-size:15px;cursor:pointer;border:none;transition:.2s}
+.holiday .btn:hover{transform:scale(1.05);box-shadow:0 8px 26px rgba(201,162,39,.5)}
+
+footer{text-align:center;padding:70px 24px 50px;color:#86868b;font-size:13px;line-height:2}
+@media(max-width:640px){
+  .chapter{padding:32px 22px}
+  .playground{padding:36px 16px}
+  .kb-row{gap:4px;margin-bottom:4px}
+  .kb-key{padding:10px 1px;font-size:9px;border-radius:6px;letter-spacing:-0.2px}
+  .kb-space{flex:4}
+  .display .kbd{font-size:16px;min-width:38px;padding:10px 12px}
+  .display{min-height:90px}
+  .playground h3{font-size:20px}
+  .story-head{padding:20px 20px}
+  .story-inner{padding:4px 20px 26px;font-size:15px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="eyebrow">The Story of Mac Shortcuts</div>
+  <h1>键盘上的诗</h1>
+  <p class="sub">每一次 ⌘ 的按下，都是人与机器的一次私语。<br>
+  从乔布斯的一次发火，到半个世纪前的极客遗产 —— 这是一部关于 Mac 快捷键的交互故事集。</p>
+  <div class="scroll-hint">SCROLL · 开始阅读</div>
+</header>
+
+<!-- ============ CHAPTER 1 : FIVE STORIES ============ -->
+<section id="story">
+  <div class="sec-tag">Chapter 01 · 五个真实的故事</div>
+  <h2>键盘不是拍脑袋设计的</h2>
+  <p class="lede">每一个符号、每一个键位的排布背后，都藏着早期硅谷的工业设计、人机交互的演进，以及史蒂夫·乔布斯个人的执念。点开这五个故事，看看你指尖下的按键是如何诞生的。</p>
+
+  <!-- Story 1 : Command -->
+  <div class="story-ch" onclick="this.classList.toggle('open')">
+    <div class="story-head">
+      <div class="story-num sn1">⌘</div>
+      <div class="story-title"><h3>Command 键与「瑞典露营地」</h3><p>乔布斯的一次发火，和一个从北欧路标借来的符号</p></div>
+      <div class="story-arrow">▾</div>
+    </div>
+    <div class="story-body"><div class="story-inner">
+      <p>在初代 Macintosh 之前（Apple II 和 Apple Lisa 时代），苹果键盘上其实没有 <strong>⌘</strong> 这个符号。那个按键上印着的是<strong>苹果公司的咬一口苹果 Logo</strong>，当时大家都叫它「Apple 键」。</p>
+      <p>1983 年，初代 Macintosh 进入研发冲刺。为了让用户记住快捷键，设计师把每一个下拉菜单指令右侧都印上了对应的快捷键标志 —— 也就是一排排小小的苹果 Logo。</p>
+      <p>某天，乔布斯走进实验室，看到屏幕上的菜单，顿时大发雷霆：</p>
+      <blockquote>「屏幕上到处都是苹果！太多苹果了，这看起来太荒谬了！我们这是在滥用自己的品牌标志。」</blockquote>
+      <p>他当场下令必须把菜单里的苹果标志换掉。负责 Mac 图标与字体设计的传奇女设计师<strong>苏珊·凯尔（Susan Kare）</strong>临危受命，翻遍一本厚厚的《国际符号词典》，要找一个既不像十字架、又足够独特、在低分辨率黑白屏幕上依然清晰的图形。</p>
+      <p>最终她选中了这个四叶环形状的符号 <strong>⌘</strong>。有趣的是，在北欧国家（尤其是瑞典），这个符号一直印在高速公路的指示牌上，代表<strong>「前方有值得一看的名胜古迹」</strong>。苏珊觉得它对称、优雅，且自带「这里有特殊功能」的寓意。40 多年过去了，这个北欧路标依然印在每一台 Mac 的键盘上。</p>
+      <p>试试它：<span class="mini-combo"><span class="mini-kbd">⌘</span><span class="mini-kbd">空格</span></span> Spotlight 搜索，就是这个符号今天最常用的使命。</p>
+    </div></div>
+  </div>
+
+  <!-- Story 2 : ZXCV -->
+  <div class="story-ch" onclick="this.classList.toggle('open')">
+    <div class="story-head">
+      <div class="story-num sn2">ZXCV</div>
+      <div class="story-title"><h3>ZXCV 四兄弟</h3><p>为什么剪切复制粘贴全挤在键盘左下角？</p></div>
+      <div class="story-arrow">▾</div>
+    </div>
+    <div class="story-body"><div class="story-inner">
+      <p>今天全世界无论 Mac 还是 Windows 用户，都在肌肉记忆般地使用 <strong>Z（撤销）、X（剪切）、C（复制）、V（粘贴）</strong>。这套人类计算机史上最成功的快捷键，是由苹果从施乐 PARC 挖来的科学家<strong>拉里·泰斯勒（Larry Tesler）</strong>在研发 Apple Lisa 和 Macintosh 时确立的。</p>
+      <p>为什么偏偏选这四个字母？背后有两个极为精妙的考量：</p>
+      <ul>
+        <li><strong>左手键盘、右手鼠标的人体工学。</strong>Macintosh 是第一台把鼠标普及给大众的电脑。泰斯勒发现，用户编辑文档时右手需要一直握着鼠标点选拖拽。如果快捷键分散各处，右手就得频繁离开鼠标。于是他把最常用的四个编辑指令全部安排在键盘<strong>最左下角</strong>，紧挨左手的 Command 键，只靠左手就能轻松盲操。</li>
+        <li><strong>视觉与象形的记忆魔法。</strong></li>
+      </ul>
+      <ul>
+        <li><span class="mini-combo"><span class="mini-kbd">⌘</span><span class="mini-kbd">C</span></span> <strong>复制 Copy</strong> —— 首字母直觉匹配。</li>
+        <li><span class="mini-combo"><span class="mini-kbd">⌘</span><span class="mini-kbd">X</span></span> <strong>剪切 Cut</strong> —— 紧挨 C，且字母 X 的形状本身就像一把张开的剪刀。</li>
+        <li><span class="mini-combo"><span class="mini-kbd">⌘</span><span class="mini-kbd">V</span></span> <strong>粘贴 Paste</strong> —— 为什么不用 P？因为 P 在键盘最右上角，左手根本够不到！而 V 紧挨 C，形状像一个向下的漏斗（在传统出版校对符号中，倒 V 正好代表「在此处插入文本」），非常形象。</li>
+        <li><span class="mini-combo"><span class="mini-kbd">⌘</span><span class="mini-kbd">Z</span></span> <strong>撤销 Undo</strong> —— 字母表最后一个字母，在键盘最角落，象征「退回最后一步」。</li>
+      </ul>
+      <p>下次你单手按下 ⌘V 的时候，其实是在享受 40 年前一位人机交互大师为你设计的人体工学。</p>
+    </div></div>
+  </div>
+
+  <!-- Story 3 : Option -->
+  <div class="story-ch" onclick="this.classList.toggle('open')">
+    <div class="story-head">
+      <div class="story-num sn3">⌥</div>
+      <div class="story-title"><h3>Option 键：一条铁轨的「扳道开关」</h3><p>为什么它不叫 Alt，而叫 Option</p></div>
+      <div class="story-arrow">▾</div>
+    </div>
+    <div class="story-body"><div class="story-inner">
+      <p>在普通 PC 键盘上，这个键通常叫 <strong>Alt</strong>（Alternate，交替）；但苹果认为，面向普通消费者的电脑不应该用冷冰冰的工程术语，于是将其命名为更符合直觉的 <strong>Option（选项 / 备选）</strong>。</p>
+      <p>如果你仔细观察 Option 键上的符号 <strong>⌥</strong>（左上方一条短横线连着斜线，右侧一条长横线），会发现它其实是一个极其写实的工程隐喻：</p>
+      <ul>
+        <li>它源自电子电路图中的<strong>「单刀双掷开关」（SPDT Switch）</strong>，也很像火车铁轨的<strong>变轨分岔器</strong>。</li>
+        <li><strong>含义一目了然：</strong>原本你的按键指令沿着主轨道直行；当你按下 Option，就相当于扳动了道岔，把指令切入另一条「备选轨道」。</li>
+      </ul>
+      <p>这个隐喻在今天依然精准：<span class="mini-combo"><span class="mini-kbd">⌘</span><span class="mini-kbd">C</span></span> 再 <span class="mini-combo"><span class="mini-kbd">⌘</span><span class="mini-kbd">V</span></span> 是「复制粘贴」；而按住 <span class="mini-combo"><span class="mini-kbd">⌥</span><span class="mini-kbd">⌘</span><span class="mini-kbd">V</span></span>，同一个动作就被扳道岔切到了「移动文件」这条轨道上。主轨变备轨，一键之差。</p>
+    </div></div>
+  </div>
+
+  <!-- Story 4 : Thumb -->
+  <div class="story-ch" onclick="this.classList.toggle('open')">
+    <div class="story-head">
+      <div class="story-num sn4">👍</div>
+      <div class="story-title"><h3>大拇指 vs 小拇指</h3><p>为什么用 Mac 按快捷键，手指不容易累？</p></div>
+      <div class="story-arrow">▾</div>
+    </div>
+    <div class="story-body"><div class="story-inner">
+      <p>很多从 Windows 转到 Mac 的用户，习惯之后都会感叹：「用 Mac 按快捷键，手指好像舒服很多。」这背后其实是两套操作系统的历史渊源差异。</p>
+      <ul>
+        <li><strong>Mac 的「大拇指」哲学。</strong>苹果从零设计键盘时，把最核心的 Command 键放在空格键两侧。人类手部结构中，<strong>大拇指是最强壮、活动范围最大的手指</strong>，自然搭在空格键旁时，只需轻轻往里一弯就能按住 Command，食指中指再去按其他键，手腕完全不需要扭曲。</li>
+        <li><strong>Windows 的历史包袱。</strong>微软开发早期 Windows 时，必须兼容当时已普及的 IBM PC 键盘，而当时的 IBM 键盘上根本没有今天的 Windows 徽标键（它直到 1994 年才发明）。为了实现类似 Mac 的 ZXCV 快捷键，微软别无选择，只能借用键盘最左下角的 <strong>Ctrl</strong> 键。这导致 PC 用户几十年里不得不频繁扭曲手腕，用人类最脆弱的<strong>小拇指</strong>去够角落里的 Ctrl。</li>
+      </ul>
+      <p>所以这不是错觉：Mac 的快捷键人体工学，是从第一天就为「舒服」设计的。现在把你的大拇指轻轻搭在空格旁的 ⌘ 上，感受一下这个 40 年前的体贴。</p>
+    </div></div>
+  </div>
+
+  <!-- Story 5 : Control -->
+  <div class="story-ch" onclick="this.classList.toggle('open')">
+    <div class="story-head">
+      <div class="story-num sn5">⌃</div>
+      <div class="story-title"><h3>Control 键里的「上古活化石」</h3><p>乔布斯曾经想删掉它，而 Emacs 让它永生</p></div>
+      <div class="story-arrow">▾</div>
+    </div>
+    <div class="story-body"><div class="story-inner">
+      <p>在初代 Macintosh 发布时，乔布斯其实非常讨厌 Control 键。因为在古老的大型机时代，Control 是用来敲命令行、发底层控制信号的。乔布斯认为：「Mac 都有鼠标和图形菜单了，谁还需要像黑客一样敲终端控制码？」所以 <strong>1984 年的第一代 Mac 键盘上，根本就没有 Control 键</strong>！后来是因为企业用户抗议无法连接大型主机终端，苹果才妥协把它加了回来。</p>
+      <p>但更有趣的故事发生在后半段。1985 年乔布斯被迫离开苹果后创立了 <strong>NeXT Computer</strong>，打造了极具前瞻性的 <strong>NeXTSTEP</strong> 操作系统。当时 NeXT 的工程师全是骨灰级 Unix 极客，每天都在用诞生于 1976 年的传奇编辑器 <strong>Emacs</strong>。为了让自己在所有地方打字都像在用 Emacs 一样爽，这群工程师把 Emacs 的光标控制快捷键直接写进了操作系统的底层文本框组件里。</p>
+      <p>1997 年，苹果收购 NeXT，乔布斯重返苹果，NeXTSTEP 演变成了后来的 Mac OS X（今天的 macOS）。于是这套诞生于 1970 年代的黑客键位，像琥珀里的远古生物一样被原封不动保留在今天的每一台 Mac 里：</p>
+      <ul>
+        <li><span class="mini-combo"><span class="mini-kbd">⌃</span><span class="mini-kbd">A</span></span> 光标跳到<strong>行首</strong></li>
+        <li><span class="mini-combo"><span class="mini-kbd">⌃</span><span class="mini-kbd">E</span></span> 光标跳到<strong>行尾</strong></li>
+        <li><span class="mini-combo"><span class="mini-kbd">⌃</span><span class="mini-kbd">K</span></span> 删掉光标到行尾的<strong>所有字</strong></li>
+      </ul>
+      <p>只要你在 Mac 的原生输入框（备忘录、Safari、邮件）里打字，按下它们，就是在隔空触碰半个世纪前的计算机极客历史。</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 2 : COMMAND ============ -->
+<section id="command">
+  <div class="sec-tag">Chapter 02 · Command</div>
+  <h2>⌘ Command · 指挥官</h2>
+  <div class="chapter ch-cmd">
+    <div class="ch-head">
+      <div class="key-cap kc-cmd"><span class="sym">⌘</span>Command</div>
+      <div class="ch-title"><h3>应用层的将军</h3><p>凡是 ⌘ 出手，都是对"应用"或"文件"下达命令。</p></div>
+    </div>
+    <p class="ch-story">还记得那个北欧路标的故事吗？⌘ 的命令级最高。复制、粘贴、保存、撤销 —— 那些"不做不行"的事，都归它管。而且 ZXCV 四兄弟永远守在左下角，等你左手盲操。</p>
+    <div class="cards">
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">基础</span><div class="combo"><span class="kbd">⌘</span><span class="kbd">C</span></div><div class="sc-name">拷贝 Copy</div><div class="sc-detail">ZXCV 四兄弟之一：首字母直觉匹配。左手拇指按 ⌘，中指按 C，右手不离开鼠标。</div></div>
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">基础</span><div class="combo"><span class="kbd">⌘</span><span class="kbd">V</span></div><div class="sc-name">粘贴 Paste</div><div class="sc-detail">为什么不用 P？因为 P 太远，而 V 像向下的漏斗，代表"插入"。紧挨 C，盲操友好。</div></div>
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">基础</span><div class="combo"><span class="kbd">⌘</span><span class="kbd">X</span></div><div class="sc-name">剪切 Cut</div><div class="sc-detail">字母 X 像一把张开的剪刀。Finder 里移动文件请用 ⌘C 后接 ⌥⌘V。</div></div>
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">基础</span><div class="combo"><span class="kbd">⌘</span><span class="kbd">Z</span></div><div class="sc-name">撤销 Undo</div><div class="sc-detail">字母表最后一个字母，象征"退回最后一步"。⇧⌘Z 重做。</div></div>
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">文件</span><div class="combo"><span class="kbd">⌘</span><span class="kbd">S</span></div><div class="sc-name">存储 Save</div><div class="sc-detail">保存当前文稿。1984 年第一个被按下的快捷键，至今仍是创作者的虔诚仪式。</div></div>
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">窗口</span><div class="combo"><span class="kbd">⌘</span><span class="kbd">W</span></div><div class="sc-name">关闭窗口</div><div class="sc-detail">关闭当前窗口但不退出应用。Mac 的哲学：窗口≠应用。</div></div>
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">应用</span><div class="combo"><span class="kbd">⌘</span><span class="kbd">Q</span></div><div class="sc-name">退出应用</div><div class="sc-detail">真正退出应用。区别于 ⌘W，这是 Mac 新手最常混淆的一对。</div></div>
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">应用</span><div class="combo"><span class="kbd">⌘</span><span class="kbd">空格</span></div><div class="sc-name">Spotlight 聚焦搜索</div><div class="sc-detail">⌘ 今天最常用的使命：找文件、开应用、算数、查汇率，一个框全搞定。</div></div>
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">应用</span><div class="combo"><span class="kbd">⌘</span><span class="kbd">Tab</span></div><div class="sc-name">切换应用</div><div class="sc-detail">按住 ⌘ 不放连按 Tab 在应用间移动，加按 Q 可直接退出该应用。</div></div>
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">截图</span><div class="combo"><span class="kbd">⇧</span><span class="kbd">⌘</span><span class="kbd">5</span></div><div class="sc-name">截图与录屏</div><div class="sc-detail">打开截屏工具栏：全屏、窗口、选区截图，以及屏幕录制。⇧⌘3 全屏、⇧⌘4 选区。</div></div>
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">进阶</span><div class="combo"><span class="kbd">⇧</span><span class="kbd">⌘</span><span class="kbd">G</span></div><div class="sc-name">前往文件夹</div><div class="sc-detail">Finder 中直达任意路径，如 ~/Library。技术同事的隐藏通道。</div></div>
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">进阶</span><div class="combo"><span class="kbd">⌥</span><span class="kbd">⌘</span><span class="kbd">esc</span></div><div class="sc-name">强制退出</div><div class="sc-detail">应用无响应时的最后手段。希望你在分享会上演示时用不到它。</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 3 : OPTION ============ -->
+<section id="option">
+  <div class="sec-tag">Chapter 03 · Option</div>
+  <h2>⌥ Option · 变奏者</h2>
+  <div class="chapter ch-opt">
+    <div class="ch-head">
+      <div class="key-cap kc-opt"><span class="sym">⌥</span>Option</div>
+      <div class="ch-title"><h3>同一件事，换一种做法</h3><p>按住 ⌥，熟悉的操作会露出隐藏的另一面。</p></div>
+    </div>
+    <p class="ch-story">还记得那条铁轨的扳道开关吗？⌥ 就是道岔。它不改变命令，只把指令切入"备选轨道" —— 复制一份、显示更多、微调参数。</p>
+    <div class="cards">
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">Finder</span><div class="combo"><span class="kbd">⌥</span><span class="kbd">拖拽</span></div><div class="sc-name">拖拽即复制</div><div class="sc-detail">按住 ⌥ 拖动文件 = 复制到目标位置。绿色加号会提醒你正在复制。</div></div>
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">Finder</span><div class="combo"><span class="kbd">⌥</span><span class="kbd">⌘</span><span class="kbd">V</span></div><div class="sc-name">移动文件</div><div class="sc-detail">扳动道岔：先 ⌘C 拷贝，到目标文件夹按 ⌥⌘V，文件被"移动"而非复制。</div></div>
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">系统</span><div class="combo"><span class="kbd">⌥</span><span class="kbd">点按菜单栏</span></div><div class="sc-name">隐藏信息</div><div class="sc-detail">⌥+点击 Wi-Fi 图标看信道与速率；⌥+点击音量直接打开声音设置。</div></div>
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">系统</span><div class="combo"><span class="kbd">⇧</span><span class="kbd">⌥</span><span class="kbd">音量</span></div><div class="sc-name">微调音量/亮度</div><div class="sc-detail">音量或亮度按 1/4 格步进调整。深夜剪片人的温柔。</div></div>
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">文本</span><div class="combo"><span class="kbd">⌥</span><span class="kbd">←/→</span></div><div class="sc-name">按词移动光标</div><div class="sc-detail">光标以"词"为单位跳跃。加按 ⇧ 可按词选中，写文案效率翻倍。</div></div>
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">文本</span><div class="combo"><span class="kbd">⌥</span><span class="kbd">delete</span></div><div class="sc-name">删除整词</div><div class="sc-detail">一次删掉光标前的一个词，而不是一个字。改稿速度立竿见影。</div></div>
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">窗口</span><div class="combo"><span class="kbd">⌥</span><span class="kbd">点绿色按钮</span></div><div class="sc-name">缩放而非全屏</div><div class="sc-detail">⌥+点击窗口绿灯，窗口缩放至内容大小而非进入全屏。</div></div>
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">进阶</span><div class="combo"><span class="kbd">⌥</span><span class="kbd">⌘</span><span class="kbd">esc</span></div><div class="sc-name">强制退出窗口</div><div class="sc-detail">⌥ 与 ⌘ 的组合登场：应用卡死时的救场组合键。</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 4 : CONTROL ============ -->
+<section id="control">
+  <div class="sec-tag">Chapter 04 · Control</div>
+  <h2>⌃ Control · 潜行者</h2>
+  <div class="chapter ch-ctrl">
+    <div class="ch-head">
+      <div class="key-cap kc-ctrl"><span class="sym">⌃</span>Control</div>
+      <div class="ch-title"><h3>来自 Unix 的老灵魂</h3><p>乔布斯曾想删掉它，而 Emacs 让它永生。</p></div>
+    </div>
+    <p class="ch-story">1984 年第一代 Mac 键盘上没有它。今天它藏着半个世纪前 Emacs 极客的光标咒语 —— 每一次按下，都是隔空触碰计算机史。</p>
+    <div class="cards">
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">系统</span><div class="combo"><span class="kbd">⌃</span><span class="kbd">点按</span></div><div class="sc-name">右键菜单</div><div class="sc-detail">⌃+点按 = 右键。至今仍是跨平台协作的通用语言。</div></div>
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">系统</span><div class="combo"><span class="kbd">⌃</span><span class="kbd">⌘</span><span class="kbd">Q</span></div><div class="sc-name">锁定屏幕</div><div class="sc-detail">起身离开时一按锁屏。办公室安全习惯的第一课。</div></div>
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">系统</span><div class="combo"><span class="kbd">⌃</span><span class="kbd">←/→</span></div><div class="sc-name">切换桌面空间</div><div class="sc-detail">在多个桌面（Space）之间滑动切换，配合调度中心管理多任务。</div></div>
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">系统</span><div class="combo"><span class="kbd">⌃</span><span class="kbd">↑</span></div><div class="sc-name">调度中心</div><div class="sc-detail">俯瞰所有窗口与桌面。窗口一多，它就是你的空中塔台。</div></div>
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">文本 · Emacs</span><div class="combo"><span class="kbd">⌃</span><span class="kbd">A</span></div><div class="sc-name">光标到行首</div><div class="sc-detail">上古活化石：1976 年 Emacs 的光标咒语，原封不动保留在今天的 macOS 里。</div></div>
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">文本 · Emacs</span><div class="combo"><span class="kbd">⌃</span><span class="kbd">E</span></div><div class="sc-name">光标到行尾</div><div class="sc-detail">与 ⌃A 一对。在备忘录、Safari、邮件等原生输入框里都有效。</div></div>
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">文本 · Emacs</span><div class="combo"><span class="kbd">⌃</span><span class="kbd">K</span></div><div class="sc-name">删到行尾</div><div class="sc-detail">删掉光标到行尾的所有字。Emacs 极客的最爱，今天依然能用在 Mac 上。</div></div>
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">文本</span><div class="combo"><span class="kbd">⌃</span><span class="kbd">⌘</span><span class="kbd">空格</span></div><div class="sc-name">表情与符号</div><div class="sc-detail">打开字符检视器：emoji、特殊符号、技术字符，一网打尽。</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 5 : FN ============ -->
+<section id="fn">
+  <div class="sec-tag">Chapter 05 · Function</div>
+  <h2>Fn · 魔术师</h2>
+  <div class="chapter ch-fn">
+    <div class="ch-head">
+      <div class="key-cap kc-fn"><span class="sym">Fn</span>Function</div>
+      <div class="ch-title"><h3>把硬件折叠进键盘</h3><p>Fn 是最低调的键，却掌管着声音、光线与语言。</p></div>
+    </div>
+    <p class="ch-story">记忆口诀：Fn 管"硬件的事"。亮度、音量、输入法、听写 —— 它和软件无关，它管的是机器本身。</p>
+    <div class="cards">
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">媒体</span><div class="combo"><span class="kbd">Fn</span><span class="kbd">F1 / F2</span></div><div class="sc-name">屏幕亮度</div><div class="sc-detail">调暗 / 调亮显示屏。演示前调到最亮，是对观众的尊重。</div></div>
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">媒体</span><div class="combo"><span class="kbd">Fn</span><span class="kbd">F10–F12</span></div><div class="sc-name">静音与音量</div><div class="sc-detail">F10 静音、F11 降音量、F12 升音量。配合 ⇧⌥ 可 1/4 格微调。</div></div>
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">输入</span><div class="combo"><span class="kbd">Fn</span><span class="kbd">单击</span></div><div class="sc-name">切换输入法</div><div class="sc-detail">新版 macOS 中单击 Fn（🌐）在中英文输入法之间切换。</div></div>
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">输入</span><div class="combo"><span class="kbd">Fn</span><span class="kbd">连按两下</span></div><div class="sc-name">听写</div><div class="sc-detail">连按两下 Fn 启动听写，把语音变成文字。写长文案的新姿势。</div></div>
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">媒体</span><div class="combo"><span class="kbd">Fn</span><span class="kbd">F7–F9</span></div><div class="sc-name">媒体播放控制</div><div class="sc-detail">上一首 / 播放暂停 / 下一首。剪辑师审片时的老朋友。</div></div>
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">进阶</span><div class="combo"><span class="kbd">Fn</span><span class="kbd">delete</span></div><div class="sc-name">向前删除</div><div class="sc-detail">等同于 PC 的 Delete 键：删除光标"后面"的字符。</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLAYGROUND ============ -->
+<section id="play">
+  <div class="playground">
+    <h3>🎹 试一试 · 交互键盘</h3>
+    <p class="pg-sub">Mac 上可直接按实体键盘；iPhone / iPad 上用手指点按下方虚拟键盘即可。收录 Apple 官方全部快捷键，每一次按下都有回应。</p>
+    <div class="display" id="display"><span class="hint">按下任意修饰键开始…</span></div>
+    <div class="result-line" id="resultLine"></div>
+    <div class="kb" id="kb"></div>
+  </div>
+</section>
+
+<!-- ============ HOLIDAY ============ -->
+<div class="holiday">
+  <h3>🎁 礼品季 · 把效率送给你的顾客</h3>
+  <p>这个假日季，当顾客拆开新 Mac 的包装时，把这份快捷键指南送给他们。最好的礼物不是折扣，而是让顾客用三分钟，换来未来三年的顺手。</p>
+  <button class="btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">回到故事的开始 ↑</button>
+</div>
+
+<footer>
+  <p>⌘ Command · ⌥ Option · ⌃ Control · Fn Function</p>
+  <p>Mac 快捷键交互故事集 · 配色灵感：Apple.com &amp; Apple 礼品季</p>
+  <p>Made with ❤️ for sharing</p>
+</footer>
+
+<script>
+function toggleCard(el){ el.classList.toggle('active'); }
+
+/* ---------- Playground ---------- */
+const kbData = [
+  ["esc","F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12"],
+  ["`","1","2","3","4","5","6","7","8","9","0","-","=","delete"],
+  ["tab","Q","W","E","R","T","Y","U","I","O","P","[","]","\\"],
+  ["caps","A","S","D","F","G","H","J","K","L",";","'","return"],
+  ["shift","Z","X","C","V","B","N","M",",",".","/","shift"],
+  ["fn","ctrl","opt","cmd","SPACE","cmd","opt","←","↑","↓","→"]
+];
+const MODS = {cmd:"⌘",opt:"⌥",ctrl:"⌃",shift:"⇧"};
+const KB = {
+  "cmd+X":"剪切所选项目并拷贝到剪贴板。",
+  "cmd+C":"将所选项目拷贝到剪贴板。这同样适用于“访达”中的文件。",
+  "cmd+V":"将剪贴板的内容粘贴到当前文稿或 App 中。这同样适用于“访达”中的文件。",
+  "cmd+Z":"撤销上一个命令。随后你可以按 Shift-Command-Z 来重做，从而反向完成撤销命令。在某些 App 中，你可以撤销和重做多个命令。",
+  "cmd+A":"选择所有项目。",
+  "cmd+F":"查找文稿中的项目或打开“查找”窗口。",
+  "cmd+G":"再次查找：查找下一处之前找到的项目。要查找上一处之前找到的项目，请按 Shift-Command-G。",
+  "cmd+H":"隐藏最前方 App 的窗口。要查看最前方的 App 但隐藏所有其他 App，请按 Option-Command-H。",
+  "cmd+M":"将最前方的窗口最小化至程序坞。要最小化最前方 App 的所有窗口，请按 Option-Command-M。",
+  "cmd+O":"打开所选项目，或打开一个对话框以选择要打开的文件。",
+  "cmd+P":"打开打印对话框，以便打印当前文稿。",
+  "cmd+Q":"退出当前 App。",
+  "cmd+S":"存储当前文稿。",
+  "cmd+T":"打开新标签页。",
+  "cmd+W":"关闭最前方的窗口。要关闭 App 的所有窗口，请按下 Option-Command-W。",
+  "opt+cmd+esc":"强制退出 App。",
+  "cmd+SPACE":"显示或隐藏“ 聚焦 ”搜索栏。如果 Siri AI (Beta) 已打开，你还可以从“聚焦”搜索栏与 Siri 开始对话。要从“访达”窗口进行“聚焦”搜索，请按 Option…",
+  "ctrl+cmd+SPACE":"显示字符检视器，你可以从中选取 表情符号和其他符号 。",
+  "ctrl+cmd+F":"以全屏模式使用 App 或停止以全屏模式使用 App（如果 App 支持）。",
+  "SPACE":"使用“ 快速查看 ”来预览所选项目。",
+  "cmd+tab":"在多个打开的 App 之间切换到下一个最近使用的 App。",
+  "shift+cmd+5":"在 macOS Mojave 或更高版本 中，截屏或录屏。也可以使用 Shift-Command-3 或 Shift-Command-4 来截屏。 进一步了解截屏 。",
+  "shift+cmd+N":"在“访达”中创建一个新的空文件夹。",
+  "ctrl+cmd+N":"创建一个包含当前所选项目的新文件夹。",
+  "cmd+,":"打开最前方 App 的设置（偏好设置）。",
+  "fn+Q":"创建 快速备忘录 。",
+  "电源":"按下可将 Mac 开机或将 Mac 从睡眠状态唤醒。 按住可强制 Mac 关机，例如当 Mac 没有响应并且你无法从苹果菜单  中选取“关机”时。 在配备触控 ID 的键盘…",
+  "ctrl+shift+电源":"在没有配备触控 ID 的内建键盘上，将显示器置于睡眠状态。",
+  "ctrl+电源":"在没有配备触控 ID 的内建键盘上，显示一个对话框，询问你要让 Mac 重新启动、睡眠还是关机。",
+  "ctrl+cmd+电源":"在没有配备触控 ID 的内建键盘上，强制 Mac 重新启动，系统不会提示你存储任何已打开且未存储的文稿。",
+  "ctrl+opt+cmd+电源":"在没有配备触控 ID 的内建键盘上，退出所有 App，然后将 Mac 关机。如果任何已打开的文稿有未存储的更改，系统会询问你要不要存储这些更改。这相当于从苹果菜单  中选取…",
+  "ctrl+cmd+Q":"锁定屏幕。",
+  "shift+cmd+Q":"退出登录你的 macOS 用户账户。系统将提示你进行确认。要在不确认的情况下立即退出登录，请按下 Option-Shift-Command-Q。",
+  "cmd+D":"复制所选文件。",
+  "cmd+E":"推出所选磁盘或宗卷。",
+  "cmd+I":"显示所选文件的“显示简介”窗口。",
+  "cmd+R":"(1) 如果在“访达”中选择了某个替身：显示所选替身对应的原始文件。(2) 在某些 App（如“日历”或 Safari 浏览器）中，刷新或重新载入页面。(3) 在“软件更新”…",
+  "shift+cmd+C":"打开“电脑”窗口。",
+  "shift+cmd+D":"打开“桌面”文件夹。",
+  "shift+cmd+F":"打开“最近使用”窗口，其中会显示你最近查看或更改过的所有文件。",
+  "shift+cmd+G":"打开“前往文件夹”窗口。",
+  "shift+cmd+H":"打开当前 macOS 用户账户的个人文件夹。",
+  "shift+cmd+I":"打开 iCloud 云盘。",
+  "shift+cmd+K":"打开“网络”窗口。",
+  "opt+cmd+L":"打开“下载”文件夹。",
+  "shift+cmd+O":"打开“文稿”文件夹。",
+  "shift+cmd+P":"在“访达”窗口中显示或隐藏预览面板。",
+  "shift+cmd+R":"打开“隔空投送”窗口。",
+  "shift+cmd+T":"显示或隐藏“访达”窗口中的标签页栏。",
+  "ctrl+shift+cmd+T":"将所选的“访达”项目添加到程序坞（OS X Mavericks 或更高版本）。",
+  "ctrl+shift":"在访问程序坞时按住，可使用或停止使用程序坞放大功能。",
+  "shift+cmd+U":"打开“实用工具”文件夹。",
+  "opt+cmd+D":"显示或隐藏程序坞。",
+  "ctrl+cmd+T":"将所选项目添加到边栏（OS X Mavericks 或更高版本）。",
+  "opt+cmd+P":"隐藏或显示“访达”窗口中的路径栏。",
+  "opt+cmd+S":"隐藏或显示“访达”窗口中的边栏。",
+  "cmd+/":"隐藏或显示“访达”窗口中的状态栏。",
+  "cmd+J":"显示“显示”选项。",
+  "cmd+K":"打开“连接服务器”窗口。",
+  "ctrl+cmd+A":"为所选项目制作替身。",
+  "cmd+N":"打开一个新的“访达”窗口。",
+  "opt+cmd+N":"新建一个智能文件夹。",
+  "opt+cmd+T":"在当前“访达”窗口中只打开了一个标签页时，显示或隐藏工具栏。",
+  "opt+cmd+V":"将剪贴板中的文件从原始位置移动到当前位置。",
+  "cmd+Y":"使用“快速查看”预览所选文件。",
+  "opt+cmd+Y":"快速查看所选文件的幻灯片放映。",
+  "cmd+1":"以图标方式显示“访达”窗口中的项目。",
+  "cmd+2":"以列表方式显示“访达”窗口中的项目。",
+  "cmd+3":"以分栏方式显示“访达”窗口中的项目。",
+  "cmd+4":"以画廊方式显示“访达”窗口中的项目。",
+  "cmd+]":"前往下一个文件夹。",
+  "cmd+↑":"打开包含当前文件夹的文件夹。",
+  "ctrl+cmd+↑":"在一个新窗口中打开包含当前文件夹的文件夹。",
+  "cmd+↓":"打开所选项目。",
+  "→":"打开所选文件夹。这个快捷键仅在列表视图中有效。",
+  "←":"关闭所选文件夹。这个快捷键仅在列表视图中有效。",
+  "cmd+delete":"将所选项目移到废纸篓。",
+  "shift+cmd+delete":"清倒废纸篓。",
+  "opt+shift+cmd+delete":"清倒废纸篓而不显示确认对话框。",
+  "ctrl+↑":"打开“调度中心”。",
+  "ctrl+↓":"显示最前方 App 的所有窗口。",
+  "fn+A":"显示或隐藏程序坞。",
+  "fn+C":"显示或隐藏“控制中心”。",
+  "fn+D":"开始或停止听写。你或许可以在 “键盘”设置 中设置不同的听写快捷键。",
+  "fn+N":"显示或隐藏“通知中心”。",
+  "shift+fn+A":"显示或隐藏 App（macOS Tahoe 26 或更高版本）或启动台（较低版本的 macOS）。",
+  "fn":"打开字符检视器。",
+  "shift+cmd+6":"在 macOS 27 Golden Gate 或更高版本 中，如果 Siri AI (Beta) 已打开，可向 Siri 询问有关所选区域的信息。",
+  "shift+cmd+SPACE":"在 macOS 27 Golden Gate 或更高版本 中，如果 Siri AI (Beta) 已打开，可向 Siri 询问有关当前窗口的信息。",
+  "cmd+B":"以粗体显示所选文本，或者打开或关闭粗体显示功能。",
+  "cmd+U":"对所选文本加下划线，或者打开或关闭加下划线功能。",
+  "ctrl+cmd+D":"显示或隐藏所选字词的定义。",
+  "cmd+;":"查找文稿中拼写错误的字词。",
+  "opt+delete":"删除插入点左边的字词。",
+  "ctrl+H":"删除插入点左边的字符。也可以使用 Delete 键。",
+  "ctrl+D":"删除插入点右边的字符。也可以使用 Fn-Delete。",
+  "fn+delete":"在没有向前删除键的键盘上向前删除。也可以使用 Control-D。",
+  "ctrl+K":"剪切所选文本或插入点与段落末尾之间的文本，并将文本拷贝到仅适用于文本剪切来源 App 的剪贴板。然后你可以使用 Control-Y 将这个剪贴板的内容粘贴到同一个 App 中。",
+  "fn+↑":"Page Up：向上滚动一页。",
+  "fn+↓":"Page Down：向下滚动一页。",
+  "fn+←":"Home：滚动到文稿开头。",
+  "fn+→":"End：滚动到文稿末尾。",
+  "cmd+←":"将插入点移至当前行的行首。",
+  "cmd+→":"将插入点移至当前行的行尾。",
+  "opt+←":"将插入点移至上一字词的词首。",
+  "opt+→":"将插入点移至下一字词的词尾。",
+  "shift+cmd+↑":"选中插入点与文稿开头之间的文本。",
+  "shift+cmd+↓":"选中插入点与文稿末尾之间的文本。",
+  "shift+cmd+←":"选中插入点与当前行行首之间的文本。",
+  "shift+cmd+→":"选中插入点与当前行行尾之间的文本。",
+  "shift+↑":"将文本选择范围扩展到上一行相同水平位置的最近字符处。",
+  "shift+↓":"将文本选择范围扩展到下一行相同水平位置的最近字符处。",
+  "shift+←":"将文本选择范围向左扩展一个字符。",
+  "shift+→":"将文本选择范围向右扩展一个字符。",
+  "opt+shift+↑":"将文本选择范围扩展到当前段落的段首，再按一次则扩展到下一段落的段首。",
+  "opt+shift+↓":"将文本选择范围扩展到当前段落的段尾，再按一次则扩展到下一段落的段尾。",
+  "opt+shift+←":"将文本选择范围扩展到当前字词的词首，再按一次则扩展到下一字词的词首。",
+  "opt+shift+→":"将文本选择范围扩展到当前字词的词尾，再按一次则扩展到下一字词的词尾。",
+  "ctrl+A":"移至行或段落的开头。",
+  "ctrl+E":"移至行或段落的末尾。",
+  "ctrl+F":"向前移动一个字符。",
+  "ctrl+B":"向后移动一个字符。",
+  "ctrl+L":"将光标或所选内容置于可见区域中央。",
+  "ctrl+P":"上移一行。",
+  "ctrl+N":"下移一行。",
+  "ctrl+O":"在插入点后新插入一行。",
+  "ctrl+T":"将插入点后面的字符与插入点前面的字符交换。",
+  "opt+cmd+F":"前往搜索栏。",
+  "opt+cmd+C":"拷贝样式：将所选项目的格式设置拷贝到剪贴板。",
+  "opt+shift+cmd+V":"粘贴并匹配样式：对粘贴在某一内容中的项目应用周围内容的样式。",
+  "opt+cmd+I":"显示或隐藏检查器窗口。",
+  "shift+cmd+S":"显示“保存为”对话框或复制当前文稿。",
+  "ctrl+opt+cmd+8":"反转颜色。",
+  "ctrl+F2":"将焦点移到菜单栏。",
+  "ctrl+F3":"将焦点移到程序坞。",
+  "ctrl+F4":"将焦点移到活跃窗口或下一个窗口。",
+  "ctrl+F5":"将焦点移到窗口工具栏。",
+  "ctrl+F6":"将焦点移到浮动窗口。",
+  "ctrl+shift+F6":"将焦点移到上一个面板。",
+  "ctrl+F7":"更改 Tab 键移动焦点的方式——浏览屏幕上的所有控制，或仅浏览文本框和列表。",
+  "ctrl+F8":"将焦点移到菜单栏中的状态菜单.",
+  "ctrl+tab":"选定文本栏时移到下一个控制。",
+  "ctrl+shift+tab":"移到上一组控制。",
+  "opt+cmd+F5":"显示 “辅助功能快捷键”面板 。",
+  "cmd+SPACE":"🔍 Spotlight 聚焦搜索 —— 找文件、开应用、当计算器，一个框全搞定。",
+  "shift+cmd+5":"🎬 截图与录屏工具栏 —— 全屏、窗口、选区截图，以及屏幕录制。",
+  "ctrl+cmd+Q":"🔒 锁定屏幕 —— 起身离开前的肌肉记忆。",
+  "ctrl+A":"⌨️ Emacs 活化石：光标跳到行首。1976 年的极客咒语，保留至今。",
+  "ctrl+E":"⌨️ Emacs 活化石：光标跳到行尾。与 ⌃A 一对。",
+  "ctrl+K":"⌨️ Emacs 活化石：删掉光标到行尾的所有字。",
+  "fn+delete":"➡️ 向前删除 —— 删除光标后的字符。",
+  "fn":"🌐 单击 Fn 切换输入法；连按两下启动听写。"
+};
+
+/* 通用描述：未收录的组合也能得到一句有用的说明 */
+const MOD_NAME = {cmd:'⌘ Command',opt:'⌥ Option',shift:'⇧ Shift',ctrl:'⌃ Control',fn:'Fn'};
+const KEY_NAME = {SPACE:'空格',tab:'Tab',caps:'Caps Lock',return:'Return',delete:'Delete',esc:'Escape','←':'←','→':'→','↑':'↑','↓':'↓'};
+function genericDesc(cs){
+  if(!cs) return '';
+  const parts = cs.split('+');
+  const mods = parts.filter(p=>MOD_NAME[p]);
+  const keys = parts.filter(p=>!MOD_NAME[p]);
+  let s = '🔹 ';
+  if(mods.length===0) s += keys.join(' + ') + ' 键';
+  else if(keys.length===0) s += mods.map(m=>MOD_NAME[m]).join(' + ') + ' 修饰键';
+  else s += mods.map(m=>MOD_NAME[m]).join(' + ') + ' + ' + keys.map(k=>KEY_NAME[k]||k).join(' + ');
+  s += ' —— 自由组合。在 Mac 上按住对应键即可生效。';
+  return s;
+}
+
+const kbEl = document.getElementById('kb');
+const displayEl = document.getElementById('display');
+const resultEl = document.getElementById('resultLine');
+const pressed = new Set();
+
+kbData.forEach(row=>{
+  const r = document.createElement('div'); r.className='kb-row';
+  row.forEach(k=>{
+    const key = document.createElement('div');
+    key.className = 'kb-key' + (MODS[k] ? ' mod':'') + (k==='SPACE'?' kb-space':'');
+    key.textContent = k==='SPACE'?'':k;
+    key.dataset.key = k;
+    key.addEventListener('click',()=>handleKey(k));
+    r.appendChild(key);
+  });
+  kbEl.appendChild(r);
+});
+
+function comboString(){
+  const order = ['ctrl','opt','shift','cmd','fn'];
+  const mods = order.filter(m=>pressed.has(m));
+  const others = [...pressed].filter(k=>!order.includes(k));
+  return mods.join('+') + (others.length ? (mods.length?'+':'') + others.join('+') : '');
+}
+function render(){
+  document.querySelectorAll('.kb-key').forEach(el=>{
+    el.classList.toggle('pressed', pressed.has(el.dataset.key));
+  });
+  if(pressed.size===0){
+    displayEl.innerHTML = '<span class="hint">按下任意修饰键开始…</span>';
+    resultEl.textContent = '';
+    return;
+  }
+  const order = ['ctrl','opt','shift','cmd','fn'];
+  const keys = [...pressed].sort((a,b)=>{
+    const ia = order.includes(a)?order.indexOf(a):99;
+    const ib = order.includes(b)?order.indexOf(b):99;
+    return ia-ib;
+  });
+  displayEl.innerHTML = keys.map(k=>{
+    const label = MODS[k]|| (k==='SPACE'?'空格':k);
+    return `<span class="kbd ${MODS[k]?'gold':''}">${label}</span>`;
+  }).join('');
+  const cs = comboString();
+  const story = KB[cs] || (pressed.size===1 && pressed.has('fn') ? KB['fn'] : null) || genericDesc(cs);
+  resultEl.textContent = story;
+}
+function handleKey(k){
+  if(pressed.has(k)) pressed.delete(k); else pressed.add(k);
+  render();
+}
+const keyMap = {Meta:'cmd',Control:'ctrl',Alt:'opt',Shift:'shift',CapsLock:'caps',' ':'SPACE',Escape:'esc',Enter:'return',Backspace:'delete',Tab:'tab',ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓',
+  F1:'F1',F2:'F2',F3:'F3',F4:'F4',F5:'F5',F6:'F6',F7:'F7',F8:'F8',F9:'F9',F10:'F10',F11:'F11',F12:'F12',
+  Fn:'fn',FnLock:'fn'};
+const held = new Set();
+window.addEventListener('keydown',e=>{
+  if(['Meta','Control','Alt','Shift',' ','Tab','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)) e.preventDefault();
+  const k = keyMap[e.key] || e.key.toUpperCase();
+  if(held.has(k)) return;
+  held.add(k);
+  if(k==='caps'){ pressed.has('caps')?pressed.delete('caps'):pressed.add('caps'); }
+  else pressed.add(k);
+  render();
+});
+window.addEventListener('keyup',e=>{
+  const k = keyMap[e.key] || e.key.toUpperCase();
+  held.delete(k);
+  if(k!=='caps') pressed.delete(k);
+  render();
+});
+
+/* ---------- Reveal on scroll ---------- */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(en=>{ if(en.isIntersecting){ en.target.style.opacity=1; en.target.style.transform='none'; }});
+},{threshold:.12});
+document.querySelectorAll('.sc-card,.story-ch,.chapter').forEach(el=>{
+  el.style.opacity=0; el.style.transform='translateY(24px)';
+  el.style.transition='opacity .6s ease, transform .6s ease, box-shadow .25s, border-color .25s';
+  io.observe(el);
+});
+</script>
+</body>
+</html>
