@@ -365,17 +365,17 @@ footer{text-align:center;padding:70px 24px 50px;color:#86868b;font-size:13px;lin
   <h2>Fn · 魔术师</h2>
   <div class="chapter ch-fn">
     <div class="ch-head">
-      <div class="key-cap kc-fn"><span class="sym">Fn</span>Function</div>
+      <div class="key-cap kc-fn"><span class="sym">🌐</span>Fn / Globe</div>
       <div class="ch-title"><h3>把硬件折叠进键盘</h3><p>Fn 是最低调的键，却掌管着声音、光线与语言。</p></div>
     </div>
     <p class="ch-story">记忆口诀：Fn 管"硬件的事"。亮度、音量、输入法、听写 —— 它和软件无关，它管的是机器本身。</p>
     <div class="cards">
-      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">媒体</span><div class="combo"><span class="kbd">Fn</span><span class="kbd">F1 / F2</span></div><div class="sc-name">屏幕亮度</div><div class="sc-detail">调暗 / 调亮显示屏。演示前调到最亮，是对观众的尊重。</div></div>
-      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">媒体</span><div class="combo"><span class="kbd">Fn</span><span class="kbd">F10–F12</span></div><div class="sc-name">静音与音量</div><div class="sc-detail">F10 静音、F11 降音量、F12 升音量。配合 ⇧⌥ 可 1/4 格微调。</div></div>
-      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">输入</span><div class="combo"><span class="kbd">Fn</span><span class="kbd">单击</span></div><div class="sc-name">切换输入法</div><div class="sc-detail">新版 macOS 中单击 Fn（🌐）在中英文输入法之间切换。</div></div>
-      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">输入</span><div class="combo"><span class="kbd">Fn</span><span class="kbd">连按两下</span></div><div class="sc-name">听写</div><div class="sc-detail">连按两下 Fn 启动听写，把语音变成文字。写长文案的新姿势。</div></div>
-      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">媒体</span><div class="combo"><span class="kbd">Fn</span><span class="kbd">F7–F9</span></div><div class="sc-name">媒体播放控制</div><div class="sc-detail">上一首 / 播放暂停 / 下一首。剪辑师审片时的老朋友。</div></div>
-      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">进阶</span><div class="combo"><span class="kbd">Fn</span><span class="kbd">delete</span></div><div class="sc-name">向前删除</div><div class="sc-detail">等同于 PC 的 Delete 键：删除光标"后面"的字符。</div></div>
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">媒体</span><div class="combo"><span class="kbd">🌐</span><span class="kbd">F1 / F2</span></div><div class="sc-name">屏幕亮度</div><div class="sc-detail">调暗 / 调亮显示屏。演示前调到最亮，是对观众的尊重。</div></div>
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">媒体</span><div class="combo"><span class="kbd">🌐</span><span class="kbd">F10–F12</span></div><div class="sc-name">静音与音量</div><div class="sc-detail">F10 静音、F11 降音量、F12 升音量。配合 ⇧⌥ 可 1/4 格微调。</div></div>
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">输入</span><div class="combo"><span class="kbd">🌐</span><span class="kbd">单击</span></div><div class="sc-name">切换输入法</div><div class="sc-detail">新版 macOS 中单击 Fn（🌐）在中英文输入法之间切换。</div></div>
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">输入</span><div class="combo"><span class="kbd">🌐</span><span class="kbd">连按两下</span></div><div class="sc-name">听写</div><div class="sc-detail">连按两下 Fn 启动听写，把语音变成文字。写长文案的新姿势。</div></div>
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">媒体</span><div class="combo"><span class="kbd">🌐</span><span class="kbd">F7–F9</span></div><div class="sc-name">媒体播放控制</div><div class="sc-detail">上一首 / 播放暂停 / 下一首。剪辑师审片时的老朋友。</div></div>
+      <div class="sc-card" onclick="toggleCard(this)"><span class="sc-cat">进阶</span><div class="combo"><span class="kbd">🌐</span><span class="kbd">delete</span></div><div class="sc-name">向前删除</div><div class="sc-detail">等同于 PC 的 Delete 键：删除光标"后面"的字符。</div></div>
     </div>
   </div>
 </section>
@@ -612,7 +612,7 @@ kbData.forEach(row=>{
   row.forEach(k=>{
     const key = document.createElement('div');
     key.className = 'kb-key' + (MODS[k] ? ' mod':'') + (k==='SPACE'?' kb-space':'');
-    key.textContent = k==='SPACE'?'':(FKEY_ICONS[k] ? FKEY_ICONS[k]+' '+k : k);
+    key.textContent = k==='SPACE'?'':(k==='fn'?'🌐':(FKEY_ICONS[k] ? FKEY_ICONS[k]+' '+k : k));
     if(FKEY_ICONS[k]) key.title = FKEY_ICONS[k] + ' ' + k;
     key.dataset.key = k;
     key.addEventListener('click',()=>handleKey(k));
