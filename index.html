@@ -251,24 +251,7 @@ footer{text-align:center;padding:70px 24px 50px;color:#86868b;font-size:13px;lin
   <!-- Story 4 : Thumb -->
   <div class="story-ch" onclick="this.classList.toggle('open')">
     <div class="story-head">
-      <div class="story-num sn4">👍</div>
-      <div class="story-title"><h3>大拇指 vs 小拇指</h3><p>为什么用 Mac 按快捷键，手指不容易累？</p></div>
-      <div class="story-arrow">▾</div>
-    </div>
-    <div class="story-body"><div class="story-inner">
-      <p>很多从 Windows 转到 Mac 的用户，习惯之后都会感叹：「用 Mac 按快捷键，手指好像舒服很多。」这背后其实是两套操作系统的历史渊源差异。</p>
-      <ul>
-        <li><strong>Mac 的「大拇指」哲学。</strong>苹果从零设计键盘时，把最核心的 Command 键放在空格键两侧。人类手部结构中，<strong>大拇指是最强壮、活动范围最大的手指</strong>，自然搭在空格键旁时，只需轻轻往里一弯就能按住 Command，食指中指再去按其他键，手腕完全不需要扭曲。</li>
-        <li><strong>Windows 的历史包袱。</strong>微软开发早期 Windows 时，必须兼容当时已普及的 IBM PC 键盘，而当时的 IBM 键盘上根本没有今天的 Windows 徽标键（它直到 1994 年才发明）。为了实现类似 Mac 的 ZXCV 快捷键，微软别无选择，只能借用键盘最左下角的 <strong>Ctrl</strong> 键。这导致 PC 用户几十年里不得不频繁扭曲手腕，用人类最脆弱的<strong>小拇指</strong>去够角落里的 Ctrl。</li>
-      </ul>
-      <p>所以这不是错觉：Mac 的快捷键人体工学，是从第一天就为「舒服」设计的。现在把你的大拇指轻轻搭在空格旁的 ⌘ 上，感受一下这个 40 年前的体贴。</p>
-    </div></div>
-  </div>
-
-  <!-- Story 5 : Control -->
-  <div class="story-ch" onclick="this.classList.toggle('open')">
-    <div class="story-head">
-      <div class="story-num sn5">⌃</div>
+      <div class="story-num sn4">⌃</div>
       <div class="story-title"><h3>Control 键里的「上古活化石」</h3><p>乔布斯曾经想删掉它，而 Emacs 让它永生</p></div>
       <div class="story-arrow">▾</div>
     </div>
@@ -284,6 +267,23 @@ footer{text-align:center;padding:70px 24px 50px;color:#86868b;font-size:13px;lin
       <p>只要你在 Mac 的原生输入框（备忘录、Safari、邮件）里打字，按下它们，就是在隔空触碰半个世纪前的计算机极客历史。</p>
     </div></div>
   </div>
+  <div class="story-ch" onclick="this.classList.toggle('open')">
+    <div class="story-head">
+      <div class="story-num sn5">👍</div>
+      <div class="story-title"><h3>大拇指 vs 小拇指</h3><p>为什么用 Mac 按快捷键，手指不容易累？</p></div>
+      <div class="story-arrow">▾</div>
+    </div>
+    <div class="story-body"><div class="story-inner">
+      <p>很多从 Windows 转到 Mac 的用户，习惯之后都会感叹：「用 Mac 按快捷键，手指好像舒服很多。」这背后其实是两套操作系统的历史渊源差异。</p>
+      <ul>
+        <li><strong>Mac 的「大拇指」哲学。</strong>苹果从零设计键盘时，把最核心的 Command 键放在空格键两侧。人类手部结构中，<strong>大拇指是最强壮、活动范围最大的手指</strong>，自然搭在空格键旁时，只需轻轻往里一弯就能按住 Command，食指中指再去按其他键，手腕完全不需要扭曲。</li>
+        <li><strong>Windows 的历史包袱。</strong>微软开发早期 Windows 时，必须兼容当时已普及的 IBM PC 键盘，而当时的 IBM 键盘上根本没有今天的 Windows 徽标键（它直到 1994 年才发明）。为了实现类似 Mac 的 ZXCV 快捷键，微软别无选择，只能借用键盘最左下角的 <strong>Ctrl</strong> 键。这导致 PC 用户几十年里不得不频繁扭曲手腕，用人类最脆弱的<strong>小拇指</strong>去够角落里的 Ctrl。</li>
+      </ul>
+      <p>所以这不是错觉：Mac 的快捷键人体工学，是从第一天就为「舒服」设计的。现在把你的大拇指轻轻搭在空格旁的 ⌘ 上，感受一下这个 40 年前的体贴。</p>
+    </div></div>
+  </div>
+
+  <!-- Story 5 : Control -->
 </section>
 
 <!-- ============ CHAPTER 2 : COMMAND ============ -->
@@ -420,6 +420,8 @@ const kbData = [
   ["shift","Z","X","C","V","B","N","M",",",".","/","shift"],
   ["fn","ctrl","opt","cmd","SPACE","cmd","opt","←","↑","↓","→"]
 ];
+// 真实 Mac 键盘上 F 键的图标标注(Fn 管的媒体功能)
+const FKEY_ICONS = {F1:"🌗",F2:"🌞",F3:"▦",F4:"🔍",F5:"🎙",F6:"🌙",F7:"⏮",F8:"⏯",F9:"⏭",F10:"🔇",F11:"🔉",F12:"🔊"};
 const MODS = {cmd:"⌘",opt:"⌥",ctrl:"⌃",shift:"⇧"};
 const KB = {
   "cmd+X":"剪切所选项目并拷贝到剪贴板。",
@@ -573,6 +575,14 @@ const KB = {
   "ctrl+E":"⌨️ Emacs 活化石：光标跳到行尾。与 ⌃A 一对。",
   "ctrl+K":"⌨️ Emacs 活化石：删掉光标到行尾的所有字。",
   "fn+delete":"➡️ 向前删除 —— 删除光标后的字符。",
+  "fn+F1":"🌗 屏幕亮度调暗。",
+  "fn+F2":"🌞 屏幕亮度调亮。",
+  "fn+F7":"⏮ 上一首。",
+  "fn+F8":"⏯ 播放 / 暂停。",
+  "fn+F9":"⏭ 下一首。",
+  "fn+F10":"🔇 静音。",
+  "fn+F11":"🔉 音量减小。",
+  "fn+F12":"🔊 音量增大。",
   "fn":"🌐 单击 Fn 切换输入法；连按两下启动听写。"
 };
 
@@ -602,7 +612,8 @@ kbData.forEach(row=>{
   row.forEach(k=>{
     const key = document.createElement('div');
     key.className = 'kb-key' + (MODS[k] ? ' mod':'') + (k==='SPACE'?' kb-space':'');
-    key.textContent = k==='SPACE'?'':k;
+    key.textContent = k==='SPACE'?'':(FKEY_ICONS[k] ? FKEY_ICONS[k]+' '+k : k);
+    if(FKEY_ICONS[k]) key.title = FKEY_ICONS[k] + ' ' + k;
     key.dataset.key = k;
     key.addEventListener('click',()=>handleKey(k));
     r.appendChild(key);
